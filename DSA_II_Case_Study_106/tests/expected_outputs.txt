@@ -1,0 +1,94 @@
+# DSA-II Case Study 106: Expected Outputs
+
+=== TEST: TC01_Normal_Records ===
+# HASH_SET_AND_SORT_SCAN
+100|EVT-1|status=OK;user=u1
+110|EVT-2|status=OK;user=u2
+120|EVT-3|status=FAIL;user=u3
+# BOUNDED_WINDOW
+100|EVT-1|status=OK;user=u1
+110|EVT-2|status=OK;user=u2
+120|EVT-3|status=FAIL;user=u3
+
+=== TEST: TC02_Exact_Duplicates ===
+# HASH_SET_AND_SORT_SCAN
+100|EVT-10|action=LOGIN;ip=10.0.0.1
+120|EVT-11|action=LOGOUT;ip=10.0.0.1
+# BOUNDED_WINDOW
+100|EVT-10|action=LOGIN;ip=10.0.0.1
+120|EVT-11|action=LOGOUT;ip=10.0.0.1
+
+=== TEST: TC03_Same_ID_Different_Payload ===
+# HASH_SET_AND_SORT_SCAN
+200|EVT-20|state=CREATED;amt=100
+205|EVT-20|state=AUTHORIZED;amt=100
+210|EVT-20|state=CAPTURED;amt=100
+220|EVT-20;A|B
+225|EVT-20|A;B
+# BOUNDED_WINDOW
+200|EVT-20|state=CREATED;amt=100
+205|EVT-20|state=AUTHORIZED;amt=100
+210|EVT-20|state=CAPTURED;amt=100
+220|EVT-20;A|B
+225|EVT-20|A;B
+
+=== TEST: TC04_Empty_Input ===
+# HASH_SET_AND_SORT_SCAN
+(EMPTY)
+# BOUNDED_WINDOW
+(EMPTY)
+
+=== TEST: TC05_Single_Record ===
+# HASH_SET_AND_SORT_SCAN
+500|EVT-SINGLE|msg=only_one
+# BOUNDED_WINDOW
+500|EVT-SINGLE|msg=only_one
+
+=== TEST: TC06_Out_Of_Order_Events ===
+# HASH_SET_AND_SORT_SCAN
+320|EVT-30|op=WRITE;val=42
+305|EVT-31|op=READ;val=7
+310|EVT-32|op=DELETE;val=9
+# BOUNDED_WINDOW
+320|EVT-30|op=WRITE;val=42
+305|EVT-31|op=READ;val=7
+310|EVT-32|op=DELETE;val=9
+
+=== TEST: TC07_Duplicates_Beyond_Window ===
+# HASH_SET_AND_SORT_SCAN
+100|EVT-40|msg=heartbeat
+120|EVT-41|msg=metric
+# BOUNDED_WINDOW
+100|EVT-40|msg=heartbeat
+120|EVT-41|msg=metric
+160|EVT-40|msg=heartbeat
+180|EVT-41|msg=metric
+
+=== TEST: TC08_Boundary_Window_Exact_Edge ===
+# HASH_SET_AND_SORT_SCAN
+100|EVT-50|step=1
+# BOUNDED_WINDOW
+100|EVT-50|step=1
+151|EVT-50|step=1
+
+=== TEST: TC09_Late_Arrival_Beyond_Watermark ===
+# HASH_SET_AND_SORT_SCAN
+200|EVT-60|kind=normal
+150|EVT-61|kind=late
+# BOUNDED_WINDOW
+200|EVT-60|kind=normal
+150|EVT-61|kind=late
+155|EVT-61|kind=late
+
+=== TEST: TC10_Zero_Window_Size ===
+# HASH_SET_AND_SORT_SCAN
+100|EVT-70|v=1
+# BOUNDED_WINDOW
+100|EVT-70|v=1
+101|EVT-70|v=1
+
+=== TEST: TC11_All_Duplicates_First_Occurrence ===
+# HASH_SET_AND_SORT_SCAN
+100|EVT-80|retry=true
+# BOUNDED_WINDOW
+100|EVT-80|retry=true

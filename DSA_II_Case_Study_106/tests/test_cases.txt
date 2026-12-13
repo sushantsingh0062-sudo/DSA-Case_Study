@@ -1,0 +1,65 @@
+# DSA-II Case Study 106: Test Cases
+# Format: timestamp|event_id|payload
+
+=== TEST: TC01_Normal_Records | WINDOW: 60 ===
+100|EVT-1|status=OK;user=u1
+110|EVT-2|status=OK;user=u2
+120|EVT-3|status=FAIL;user=u3
+
+=== TEST: TC02_Exact_Duplicates | WINDOW: 60 ===
+100|EVT-10|action=LOGIN;ip=10.0.0.1
+100|EVT-10|action=LOGIN;ip=10.0.0.1
+115|EVT-10|action=LOGIN;ip=10.0.0.1
+120|EVT-11|action=LOGOUT;ip=10.0.0.1
+130|EVT-10|action=LOGIN;ip=10.0.0.1
+
+=== TEST: TC03_Same_ID_Different_Payload | WINDOW: 60 ===
+200|EVT-20|state=CREATED;amt=100
+205|EVT-20|state=AUTHORIZED;amt=100
+210|EVT-20|state=CAPTURED;amt=100
+215|EVT-20|state=AUTHORIZED;amt=100
+220|EVT-20;A|B
+225|EVT-20|A;B
+
+=== TEST: TC04_Empty_Input | WINDOW: 60 ===
+(EMPTY)
+
+=== TEST: TC05_Single_Record | WINDOW: 60 ===
+500|EVT-SINGLE|msg=only_one
+
+=== TEST: TC06_Out_Of_Order_Events | WINDOW: 60 ===
+320|EVT-30|op=WRITE;val=42
+305|EVT-31|op=READ;val=7
+315|EVT-30|op=WRITE;val=42
+310|EVT-32|op=DELETE;val=9
+325|EVT-31|op=READ;val=7
+
+=== TEST: TC07_Duplicates_Beyond_Window | WINDOW: 50 ===
+100|EVT-40|msg=heartbeat
+120|EVT-41|msg=metric
+130|EVT-40|msg=heartbeat
+160|EVT-40|msg=heartbeat
+180|EVT-41|msg=metric
+
+=== TEST: TC08_Boundary_Window_Exact_Edge | WINDOW: 50 ===
+100|EVT-50|step=1
+150|EVT-50|step=1
+151|EVT-50|step=1
+
+=== TEST: TC09_Late_Arrival_Beyond_Watermark | WINDOW: 30 ===
+200|EVT-60|kind=normal
+150|EVT-61|kind=late
+155|EVT-61|kind=late
+210|EVT-60|kind=normal
+
+=== TEST: TC10_Zero_Window_Size | WINDOW: 0 ===
+100|EVT-70|v=1
+100|EVT-70|v=1
+101|EVT-70|v=1
+
+=== TEST: TC11_All_Duplicates_First_Occurrence | WINDOW: 100 ===
+100|EVT-80|retry=true
+105|EVT-80|retry=true
+110|EVT-80|retry=true
+115|EVT-80|retry=true
+120|EVT-80|retry=true
